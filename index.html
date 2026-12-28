@@ -71,6 +71,7 @@ body[data-os="android"] .homebar{width:112px;height:4px;background:#1d2626;opaci
 .hd .bk{position:absolute;left:12px;top:14px;width:44px;height:44px;border:0;background:transparent;display:grid;place-items:center;padding:0;color:#fff}
 .hd h1{margin:0;flex:1;text-align:center;font:500 16px var(--font);color:#fff}
 .bd{flex:1;min-height:0;overflow-y:auto;padding:24px 20px 24px;scrollbar-width:none;display:flex;flex-direction:column}
+.bd>*{flex-shrink:0}
 .bd::-webkit-scrollbar{display:none}
 .ft{flex:none;padding:12px 20px 48px;background:#fff}
 .kbopen .ft{padding-bottom:16px}
@@ -83,8 +84,9 @@ body[data-os="android"] .homebar{width:112px;height:4px;background:#1d2626;opaci
 .btn{display:flex;align-items:center;justify-content:center;width:100%;height:48px;border-radius:24px;border:0;font:500 16px var(--font);padding:0 16px;transition:background .2s,transform .1s;flex:none}
 .btn:active:not(:disabled){transform:scale(.985)}
 .btn.primary{background:var(--pd);color:#fff}
+.cmpb .btn{height:40px;border-radius:20px}
 .btn:disabled{background:#8f9a9a;color:#fff;cursor:default}
-.btn.secondary{background:#fff;color:var(--pd);border:1px solid var(--pd)}
+.btn.secondary{background:transparent;color:var(--pd);border:1px solid var(--pd)}
 .spin{width:20px;height:20px;border-radius:50%;border:2.5px solid rgba(255,255,255,.4);border-top-color:#fff;animation:spin .8s linear infinite;display:block}
 @keyframes spin{to{transform:rotate(360deg)}}
 .spin8{width:28px;height:28px;animation:spin 1s steps(8) infinite}
@@ -277,8 +279,6 @@ body[data-os="android"] .homebar{width:112px;height:4px;background:#1d2626;opaci
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 9l4-4 4 4M16 15l-4 4-4-4"/></svg>
     </label>
     <span class="div"></span>
-    <span class="lab">CLIENTE</span><div class="seg" role="group" aria-label="Tipo de cliente"><button id="c-var" aria-pressed="true">VAREJO</button><button id="c-mpe" aria-pressed="false">MPE</button></div>
-    <span class="div"></span>
     <div class="seg" role="group" aria-label="Sistema"><button id="p-ios" aria-pressed="true">iOS</button><button id="p-and" aria-pressed="false">Android</button></div>
     <span class="div"></span>
     <button class="reset" id="reset">Reiniciar</button>
@@ -449,7 +449,7 @@ V.correios=function(){
   return pgOpen()+hd()+'<div class="web"><img src="'+IMG.corr1+'" alt="Portal dos Correios, busca de CEP" draggable="false"><button class="hs" style="left:158px;top:531px;width:78px;height:50px;border-radius:4px" data-act="correios-buscar" aria-label="Buscar"></button></div></div>';
 };
 V.correiosres=function(){
-  return pgOpen()+hd()+'<div class="web"><img src="'+IMG.corr2+'" alt="Resultado da busca dos Correios" draggable="false"><button class="hs" style="left:140px;top:477px;width:116px;height:50px;border-radius:4px" data-act="back" aria-label="Nova busca"></button></div></div>';
+  return pgOpen()+hd()+'<div class="web"><img src="'+IMG.corr2+'" alt="Resultado da busca dos Correios" draggable="false"><button class="hs" style="left:140px;top:477px;width:116px;height:50px;border-radius:4px" data-act="correios-nova" aria-label="Nova busca"></button></div></div>';
 };
 
 V.resumo=function(){
@@ -491,18 +491,17 @@ function pickerSheet(){
 
 V.pagamento=function(){
   var h='<div class="h16">Taxa do serviço de alteração</div><div class="t12" style="margin-top:6px">A taxa cobre a visita do técnico e a instalação no novo endereço. Ela será cobrada na próxima fatura.</div>'+
-   '<div style="display:flex;justify-content:space-between;align-items:center;margin-top:24px"><span class="t14m" style="font-weight:500">Alteração de instalação</span><span style="font:700 18px var(--font);color:var(--g900)">R$ 149,70</span></div><div class="t12" style="text-align:right;margin-top:4px">À vista com desconto ou em até 3x</div>'+
-   '<div class="t14m" style="margin-top:28px;font-weight:500">Escolha a forma de pagamento</div><div class="periods" role="radiogroup" style="margin-top:16px;gap:12px">'+
+   '<div class="t14m" style="margin-top:24px;font-weight:500">Alteração de instalação</div><div style="margin-top:24px;font:700 18px/24px var(--font);color:var(--g900)">R$ 149,70</div><div class="t12" style="margin-top:2px">À vista com desconto ou em até 3x</div>'+
+   '<div class="t14m" style="margin-top:24px;font-weight:500">Escolha a forma de pagamento</div><div class="periods" role="radiogroup" style="margin-top:16px;gap:12px">'+
    ['avista','p2','p3'].map(function(k){var on=S.pay===k,p=PAY[k];return '<button class="opt'+(on?' sel':'')+'" data-act="pay-sel" data-arg="'+k+'" role="radio" aria-checked="'+on+'"><span class="radio'+(on?' on':'')+'"></span><span class="tx"><b>'+p.big+'</b><span>'+p.sub+'</span></span></button>';}).join('')+'</div>';
   return pgOpen()+hd()+'<div class="bd" data-scroll>'+h+'</div><div class="ft">'+btn('Fazer solicitação',{act:'pay-go',disabled:!S.pay})+'</div></div>';
 };
 V.paygo=function(){return pgOpen()+hd()+'<div class="center-load">'+SPIN8+'<b>Estamos finalizando a sua solicitação</b></div><div class="ft">'+btn('Fazer solicitação',{act:'noop'})+'</div></div>';};
 
 V.sucesso=function(){
-  var mpe=S.cliente==='mpe';
   var pay=PAY[S.pay||'avista'].txt;
   function it(l,v,chip){return '<div class="it"><div><span class="lbl">'+l+'</span><span class="val14">'+v+'</span></div>'+(chip?'<span class="chipg">'+chip+'</span>':'')+'</div>';}
-  var det=mpe?it('Produto','Plano Algar')+it('Serviço vinculado','Banda Larga Convencional - 800 Mega'):it('Produto','Pacote personalizado')+it('Serviços vinculados','Banda Larga Convencional - 800 Mega e Plano de Voz Total');
+  var det=it('Produto','Pacote personalizado')+it('Serviços vinculados','Banda Larga Convencional - 800 Mega e Plano de Voz Total');
   det+=it('Visita técnica',dateTxt()+' · '+perTxt())+it('Novo endereço',esc(addrNew()))+it('Contato (WhatsApp)',fmtPhone(S.wpp))+it('Pagamento',pay,'Próxima fatura');
   var h='<div class="okic">'+ic('check-circle',32,'var(--ok)',2)+'</div><h2 style="font:600 24px/1.35 var(--font);margin:12px 0 0;color:var(--g900)">Recebemos sua solicitação para alterar o endereço!</h2>'+
    '<button class="prot" data-act="copy" style="margin-top:20px"><span>Nº de protocolo: <b>202505510933-1</b></span>'+ic('copy',22,'var(--pd)',1.8)+'</button>'+
@@ -516,8 +515,8 @@ V.sucesso=function(){
 V.andamento=function(){
   var h='<div class="card wide" style="padding:16px"><div style="display:flex;justify-content:space-between;align-items:center"><span style="font:500 14px var(--font);color:var(--pm)">Plano Algar 02</span><span class="tagsol">Alteração solicitada</span></div>'+
    '<div style="display:flex;gap:10px;margin-top:14px;align-items:flex-start"><span style="margin-top:2px">'+ic('calendar',18,'var(--g900)',1.8)+'</span><div><div class="t14m" style="font-weight:600">'+dateTxt()+'</div><div class="t12">'+perTxt()+'</div></div></div>'+
-   '<div style="display:flex;flex-direction:column;gap:8px;margin-top:16px">'+btn('Acompanhar visita',{act:'to-tracking',arg:'andamento'})+btn('Reagendar',{act:'reagendar',kind:'secondary'})+'</div>'+
-   '<div class="lbl" style="margin-top:20px;font-weight:600">Nº de protocolo da solicitação</div><div class="val14">202505510933-1</div>'+
+   '<div class="cmpb" style="display:flex;flex-direction:column;gap:8px;margin-top:16px">'+btn('Acompanhar visita',{act:'to-tracking',arg:'andamento'})+btn('Reagendar',{act:'reagendar',kind:'secondary'})+'</div>'+
+   '<hr style="margin:16px 0"><div class="lbl" style="font-weight:600">Nº de protocolo da solicitação</div><div class="val14">202505510933-1</div>'+
    '<div class="lbl" style="margin-top:12px;font-weight:600">Serviços contratados</div><div class="val14">Banda Larga Convencional - 800 Mega e<br>Plano de Voz Total</div>'+
    '<div class="lbl" style="margin-top:12px;font-weight:600">Endereço atual</div><div class="val14">R. Maria Quiteria, 1049 - Umuarama<br>Uberlândia/MG | CEP 38405-331</div>'+
    '<div class="lbl" style="margin-top:12px;font-weight:600">Novo endereço</div><div class="val14">'+esc(addrNew())+'</div></div>';
@@ -637,8 +636,8 @@ function go(scr,focus,o){
 /* ======================================================================
    Estado e cenários
    ====================================================================== */
-function fresh(cliente){
-  return {screen:'home',dir:'fwd',cliente:cliente||'varejo',entry:'home',hint:null,dois:false,
+function fresh(){
+  return {screen:'home',dir:'fwd',entry:'home',hint:null,dois:true,
     cep:'',cepState:'empty',cepErr:'',noBanner:false,num:'',compl:'',geral:{b:'',l:''},picker:'',
     wpp:'',date:null,period:null,sd:null,sp:null,pay:null,agendaMode:'novo',
     focus:null,layer:'abc',shift:false,sheet:null,sheetOut:false,snack:null,scnId:'',from:'sucesso'};
@@ -648,13 +647,13 @@ function fillAddr(){fillCep();S.num='382';S.compl='Ap 26';}
 function fillVisit(){S.wpp=PHONE_ME;S.date=2;S.period='manha';}
 var GROUPS=['Jornada principal · como o cliente chega','Atalhos para etapas longas','Subjornadas · bloqueio e CEP','Subjornadas · depois da solicitação'];
 var SCN=[
- {id:'main',g:0,t:'Via Home · Acesso rápido (jornada ideal)',note:'Siga o caminho feliz do começo ao fim: <b>Home (Acesso rápido) → Endereço de instalação → CEP → número → Resumo e agendamento → Pagamento → Comprovante → Acompanhar visita</b>. O destaque verde mostra onde tocar. Troque VAREJO ou MPE no painel para ver as duas versões do comprovante.',
+ {id:'main',g:0,t:'Via Home · Acesso rápido (jornada ideal)',note:'Siga o caminho feliz do começo ao fim: <b>Home (Acesso rápido) → Endereço de instalação → CEP → número → Resumo e agendamento → Pagamento → Comprovante → Acompanhar visita</b>. O destaque verde mostra onde tocar.',
   start:function(){S.hint='home';S.screen='home';}},
  {id:'e-atalhos',g:0,t:'Via Atalhos · Ver tudo',note:'Home → Ver tudo → Endereço de instalação. Daqui em diante o caminho é o mesmo da jornada ideal. Na lista de pacotes, os botões desta nota mostram 1 ou 2 pacotes.',start:function(){S.hint='atalhos';S.screen='atalhos';S.entry='atalhos';}},
  {id:'e-mais',g:0,t:'Via aba Mais',note:'Aba Mais → Endereço de Instalação. Daqui em diante o caminho é o mesmo da jornada ideal.',start:function(){S.hint='mais';S.screen='mais';S.entry='mais';}},
  {id:'st-resumo',g:1,t:'Agendamento da visita (Resumo)',note:'CEP e endereço já preenchidos. Preencha o WhatsApp e escolha data e período para liberar o botão.',start:function(){fillAddr();S.screen='resumo';}},
- {id:'st-pag',g:1,t:'Pagamento · taxa e forma',note:'Escolha a forma de pagamento para liberar Fazer solicitação. Depois dela, o Comprovante aparece com VAREJO ou MPE, conforme o painel.',start:function(){fillAddr();fillVisit();S.screen='pagamento';}},
- {id:'b-pend',g:2,t:'Faturas em atraso · bloqueio',note:'Ao tocar em Alterar endereço, o cliente com fatura em atraso vê este aviso e não avança. Toque em Agora não para fechar.',start:function(){S.screen='lista';S.pendOn=true;}},
+ {id:'st-pag',g:1,t:'Pagamento · taxa e forma',note:'Escolha a forma de pagamento para liberar Fazer solicitação. Depois dela, aparece o Comprovante.',start:function(){fillAddr();fillVisit();S.screen='pagamento';}},
+ {id:'b-pend',g:2,t:'Faturas em atraso · bloqueio',note:'Ao tocar em Alterar endereço, o cliente com fatura em atraso vê este aviso e não avança. Toque em Agora não para fechar.',start:function(){S.screen='lista';S.pendTest=true;}},
  {id:'c-fora',g:2,t:'CEP fora da área elegível',note:'Tela cheia de erro. Inserir novo CEP volta para o campo.',start:function(){S.cep='38500000';S.screen='fora';}},
  {id:'c-cidade',g:2,t:'CEP de outra cidade',note:'Só é possível mudar dentro da mesma cidade.',start:function(){S.cep='59080090';S.screen='cidade';}},
  {id:'c-geral',g:2,t:'CEP geral · vários logradouros',note:'O CEP cobre a cidade toda, então o cliente escolhe bairro e logradouro (lista de exemplo).',start:function(){S.cep='38400001';S.cepState='geral';S.screen='cep';}},
@@ -669,11 +668,10 @@ function buildPicker(){
 function applyScn(id){
   var c=scnById(id);if(!c)return;
   Object.keys(T).forEach(clr);
-  var cli=S.cliente||'varejo';S=fresh(cli);S.scnId=id;
+  S=fresh();S.scnId=id;
   c.start();
   $('#scenario').value=id;
   render({enter:true});
-  if(S.pendOn){S.pendOn=false;}
   if(S.sheet){LAST['ov-sheet']='';render({keep:true});}
 }
 
@@ -701,7 +699,7 @@ function act(a,arg){
     case 'noop':break;
     case 'snack':snack(arg||'Fora do escopo deste concept');break;
     case 'back':{
-      var b={atalhos:'home',mais:'home',lista:S.entry,cep:'lista',fora:'cep',cidade:'cep',correios:'cep',correiosres:'correios',resumo:'cep',pagamento:'resumo',sucesso:'home',andamento:'home',tracking:S.from==='andamento'?'andamento':'sucesso'}[S.screen];
+      var b={atalhos:'home',mais:'home',lista:S.entry,cep:'lista',fora:'cep',cidade:'cep',correios:'cep',correiosres:'cep',resumo:'cep',pagamento:'resumo',sucesso:'home',andamento:'home',tracking:S.from==='andamento'?'andamento':'sucesso'}[S.screen];
       if(S.screen==='cep'&&S.noBanner&&!S.cep){S.noBanner=false;}
       if(S.screen==='resumo'&&S.cepState==='empty'){S.cepState='filled';}
       if(S.screen==='fora'||S.screen==='cidade'){S.cep='';S.cepState='empty';S.cepErr='';S.num='';S.compl='';go('cep','cep');break;}
@@ -712,10 +710,11 @@ function act(a,arg){
     case 'to-home':go('home',null);break;
     case 'to-andamento':go('andamento',null);break;
     case 'lista-alterar':
-      if(S.scnId==='b-pend'||S.pendTest){openSheet('pend');break;}
+      if(S.pendTest){openSheet('pend');break;}
       S.cepState='empty';S.cep='';S.num='';S.compl='';S.noBanner=false;go('cep','cep');break;
     case 'nsc':S.focus=null;go('correios',null);break;
     case 'correios-buscar':go('correiosres',null);break;
+    case 'correios-nova':go('correios',null);break;
     case 'novo-cep':S.cep='';S.cepState='empty';S.cepErr='';S.num='';S.compl='';go('cep','cep');break;
     case 'picker':S.picker=arg==='bairro'?'bairro':'logr';openSheet('picker');break;
     case 'pick':{if(S.picker==='bairro')S.geral.b=arg;else S.geral.l=arg;closeSheet();break;}
@@ -771,16 +770,11 @@ function updateNote(){
        '<div class="bs"><button type="button" data-note="38408140">38408-140</button><button type="button" class="alt" data-note="00000000">Inválido</button><button type="button" class="alt" data-note="38500000">Fora da área</button><button type="button" class="alt" data-note="59080090">Outra cidade</button><button type="button" class="alt" data-note="38400001">Geral</button></div>';
   }
   if(S.screen==='cep'&&S.cepState==='filled'){h+='<div class="bs"><button type="button" class="alt" data-note="long">Complemento acima do limite</button></div>';}
-  if(S.screen==='lista'){
-    h+='<div class="bs"><button type="button" class="'+(S.dois?'alt':'')+'" data-note="pk1">1 pacote</button><button type="button" class="'+(S.dois?'':'alt')+'" data-note="pk2">2 pacotes</button>'+(S.scnId!=='b-pend'?'<button type="button" class="alt" data-note="pend">Simular fatura em atraso</button>':'')+'</div>';
-  }
   var html=h;if(LAST.note!==html){LAST.note=html;n.innerHTML=html;}
   var was=n.hidden;n.hidden=false;if(was)fit();
 }
 $('#scnnote').addEventListener('click',function(e){
   var b=e.target.closest('[data-note]');if(!b)return;var v=b.getAttribute('data-note');
-  if(v==='pend'){S.pendTest=true;snack('Agora toque em Alterar endereço');return;}
-  if(v==='pk1'||v==='pk2'){S.dois=v==='pk2';render({keep:true});return;}
   if(v==='long'){S.compl=LONG;render({keep:true});return;}
   if(S.screen==='cep'||S.screen==='lista'){
     if(S.screen==='lista'){S.cepState='empty';S.cep='';S.num='';S.compl='';S.noBanner=false;S.focus='cep';go('cep','cep');}
@@ -825,11 +819,8 @@ window.addEventListener('pointerup',function(){
 ['#screen','#app'].forEach(function(q){var el=$(q);el.addEventListener('scroll',function(){el.scrollTop=0;el.scrollLeft=0;});});
 $('#scenario').addEventListener('change',function(){applyScn(this.value);});
 function setOS(v){OS=v;document.body.setAttribute('data-os',v);$('#p-ios').setAttribute('aria-pressed',v==='ios');$('#p-and').setAttribute('aria-pressed',v==='android');LAST.kb='';render({keep:true});}
-function setCliente(v){S.cliente=v;$('#c-var').setAttribute('aria-pressed',v==='varejo');$('#c-mpe').setAttribute('aria-pressed',v==='mpe');render({keep:true});}
 $('#p-ios').addEventListener('click',function(){setOS('ios');});
 $('#p-and').addEventListener('click',function(){setOS('android');});
-$('#c-var').addEventListener('click',function(){setCliente('varejo');});
-$('#c-mpe').addEventListener('click',function(){setCliente('mpe');});
 $('#reset').addEventListener('click',function(){applyScn(S.scnId||'main');});
 
 function fit(){
@@ -839,8 +830,8 @@ function fit(){
 }
 window.addEventListener('resize',fit);
 
-S=fresh('varejo');buildPicker();applyScn('main');fit();
-window.__concept={act:act,press:press,get state(){return S;},applyScn:applyScn,setOS:setOS,setCliente:setCliente,SCN:SCN};
+S=fresh();buildPicker();applyScn('main');fit();
+window.__concept={act:act,press:press,get state(){return S;},applyScn:applyScn,setOS:setOS,SCN:SCN};
 })();
 </script>
 </body>
