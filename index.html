@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Concept · Tracking de OS · manutenção do serviço e alteração de endereço</title>
+<title>Concept · Tracking de OS · manutenção e alteração de endereço</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -557,10 +557,10 @@ button{font-family:inherit;border:0;background:none;cursor:pointer;color:inherit
 .oc-t svg{width:20px;height:20px;color:var(--text);flex:none}
 .oc-k{font-size:14px;font-weight:400;color:var(--text);margin-top:2px;display:block}
 .vlink{min-height:24px}
-.footer.enc{border-top:1px solid #D7DCDC;margin:0 20px;padding:20px 0 8px;align-items:center;gap:8px}
-.footer.enc p{font-size:12px;font-weight:500;color:#646E6E;line-height:1.4}
-.elink{display:inline-flex;align-items:center;gap:2px;height:24px;font:600 14px var(--font);color:#0A645A;cursor:pointer}
-.elink svg{width:16px;height:16px}
+
+
+
+
 .litem .lt{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:14px;font-weight:700;color:#2B3333;white-space:normal}
 .litem .lt svg{width:16px;height:16px;color:#2B3333;stroke-width:1.75}
 .lprod{margin-top:4px;font-size:12px;line-height:17px;color:#3C4646;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -586,7 +586,7 @@ button{font-family:inherit;border:0;background:none;cursor:pointer;color:inherit
   <div class="toolbar" role="toolbar" aria-label="Controles do concept">
     <span class="lab">TIPO</span>
     <div class="seg" role="group" aria-label="Tipo de solicitação">
-      <button id="t-corr" aria-pressed="true">Manutenção do serviço</button>
+      <button id="t-corr" aria-pressed="true">Manutenção</button>
       <button id="t-end" aria-pressed="false">Alteração de endereço</button>
     </div>
     <span class="div"></span>
@@ -611,7 +611,7 @@ const IMG={mapRaw:"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBA
 const DECO={manha:`<svg viewBox="0 0 256 256" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M192,144a64.33,64.33,0,0,1-2,16H66a64,64,0,1,1,126-16Z" opacity="0.2"/><path d="M240,154H197.28a70.91,70.91,0,0,0,.72-10,70,70,0,0,0-140,0,70.91,70.91,0,0,0,.72,10H16a6,6,0,0,0,0,12H240a6,6,0,0,0,0-12ZM70,144a58,58,0,1,1,115.13,10H70.87A58.63,58.63,0,0,1,70,144Zm144,56a6,6,0,0,1-6,6H48a6,6,0,0,1,0-12H208A6,6,0,0,1,214,200ZM74.63,42.69a6,6,0,0,1,10.74-5.37l8,16a6,6,0,0,1-10.74,5.36Zm-56,50.63a6,6,0,0,1,8.05-2.69l16,8a6,6,0,0,1-5.36,10.74l-16-8A6,6,0,0,1,18.63,93.32Zm192,13.36a6,6,0,0,1,2.69-8.05l16-8a6,6,0,1,1,5.36,10.74l-16,8a6,6,0,0,1-8.05-2.69Zm-48-53.36,8-16a6,6,0,0,1,10.74,5.37l-8,16a6,6,0,1,1-10.74-5.36Z"/></svg>`,tarde:`<svg viewBox="0 0 256 256" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M184,128a56,56,0,1,1-56-56A56,56,0,0,1,184,128Z" opacity="0.2"/><path d="M122,40V16a6,6,0,0,1,12,0V40a6,6,0,0,1-12,0Zm68,88a62,62,0,1,1-62-62A62.07,62.07,0,0,1,190,128Zm-12,0a50,50,0,1,0-50,50A50.06,50.06,0,0,0,178,128ZM59.76,68.24a6,6,0,1,0,8.48-8.48l-16-16a6,6,0,0,0-8.48,8.48Zm0,119.52-16,16a6,6,0,1,0,8.48,8.48l16-16a6,6,0,1,0-8.48-8.48ZM192,70a6,6,0,0,0,4.24-1.76l16-16a6,6,0,0,0-8.48-8.48l-16,16A6,6,0,0,0,192,70Zm4.24,117.76a6,6,0,0,0-8.48,8.48l16,16a6,6,0,0,0,8.48-8.48ZM46,128a6,6,0,0,0-6-6H16a6,6,0,0,0,0,12H40A6,6,0,0,0,46,128Zm82,82a6,6,0,0,0-6,6v24a6,6,0,0,0,12,0V216A6,6,0,0,0,128,210Zm112-88H216a6,6,0,0,0,0,12h24a6,6,0,0,0,0-12Z"/></svg>`,noite:`<svg viewBox="0 0 256 256" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M227.89,147.89A96,96,0,1,1,108.11,28.11,96.09,96.09,0,0,0,227.89,147.89Z" opacity="0.2"/><path d="M232.13,143.64a6,6,0,0,0-6-1.49A90.07,90.07,0,0,1,113.86,29.85a6,6,0,0,0-7.49-7.48A102.88,102.88,0,0,0,54.48,58.68,102,102,0,0,0,197.32,201.52a102.88,102.88,0,0,0,36.310-51.890A6,6,0,0,0,232.13,143.64Zm-42,48.29a90,90,0,0,1-126-126A90.9,90.9,0,0,1,99.65,37.66,102.06,102.06,0,0,0,218.34,156.350,90.9,90.9,0,0,1,190.1,191.93Z"/></svg>`};
 const PERIODS={manha:{n:'Manhã',h:'07:00 – 12:00'},tarde:{n:'Tarde',h:'12:00 – 18:00'},noite:{n:'Noite',h:'18:00 – 20:00'}};
 const DAYS=[['Sáb','24/10',0],['Dom','25/10',0],['Seg','26/10',1],['Ter','27/10',1],['Qua','28/10',1],['Qui','29/10',1],['Sex','30/10',1]];
-const REASONS=['Não fiz esta solicitação','Não tenho mais interesse','Encontrei outra opção','Outro motivo'];
+const REASONS=['Pedido em atraso','Valor da oferta','Não preciso mais do serviço','Contratou outro provedor','Outro'];
 const CES=['Muito fácil','Fácil','Nem fácil, nem difícil','Difícil','Muito difícil'];
 const ADDRESS='AL Dos Mandarins, 600, apto 208 bl 7B, B. Grand Ville';
 
@@ -621,7 +621,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const NEWADDR_SHORT='Rua das Acácias, 120 · B. Jardim Europa';
 const ADDRESS_FULL='AL Dos Mandarins, número 600, apartamento 208, bloco 7B, Bairro Grand Ville';
-const TITLES={corr:'Manutenção do serviço',end:'Alteração de endereço'};
+const TITLES={corr:'Manutenção',end:'Alteração de endereço'};
 const SCN={
   corr:[
     ['Jornadas principais',[['c-jornada','Início pela home'],['c-lista','Início pela listagem de solicitações'],['c-suporte','Início pelo Suporte técnico']]],
@@ -638,7 +638,7 @@ const LOCKS={
 };
 function fresh(scn){
   const type=scn[0]==='c'?'corr':'end', id=scn.slice(2);
-  S={scenario:scn, type, stage:type==='corr'?'analise':'agendado', date:'27/10', period:'manha', notify:null, reason:'Não tenho mais interesse', cancelStage:'agendado', normStage:'analise', normVisit:false, cancelledAt:null, scheduled:false, keepStage:false, homeConfirmed:false, chain:['jornada','lista','suporte','d1'].includes(id)};
+  S={scenario:scn, type, stage:type==='corr'?'analise':'agendado', date:'27/10', period:'manha', notify:null, reason:'Não preciso mais do serviço', cancelStage:'agendado', normStage:'analise', normVisit:false, cancelledAt:null, scheduled:false, keepStage:false, homeConfirmed:false, chain:['jornada','lista','suporte','d1'].includes(id)};
   if(type==='end'){ S.scheduled=true; S.notify=true; }
   if(['reag','d1','normalizou','cancel'].includes(id)){ S.stage='agendado'; S.scheduled=true; S.notify=true; }
   if(id==='ajuste') S.stage='ajuste';
@@ -713,8 +713,8 @@ function cancelSteps(){
 
 /* ---------- Telas ---------- */
 function hsBtn(act,r,cls,label){ return `<button class="hs ${cls||''}" data-act="${act}" style="left:${r[0]}px;top:${r[1]}px;width:${r[2]}px;height:${r[3]}px" aria-label="${label}"></button>`; }
-const LIST_TYPES={inst:['wifi','Instalação'],corr:['tool','Manutenção do serviço'],end:['map-pin-house','Alteração de endereço']};
-const LIST_CHIPS=[['all','Todos'],['inst','Instalação'],['corr','Manutenção do serviço'],['end','Alteração de endereço']];
+const LIST_TYPES={inst:['wifi','Instalação'],corr:['tool','Manutenção'],end:['map-pin-house','Alteração de endereço']};
+const LIST_CHIPS=[['all','Todos'],['inst','Instalação'],['corr','Manutenção'],['end','Alteração de endereço']];
 const LIST_ITEMS=[
   {t:'corr',tag:['Agende sua visita','ty'],name:'Internet 500 Mega',prot:'2026102214334',act:'ord:corr:agendar'},
   {t:'inst',date:'Amanhã',per:'Tarde',green:1,tag:['Confirme a visita','ty'],name:'Internet 800 Mega',prot:'2026102114327',act:'ord:x:x'},
@@ -756,7 +756,7 @@ function homeCard1(){
   const btns=st==='d1'
     ?`<button class="btn primary ring" data-act="home-confirm">Confirmar visita</button><button class="btn outline" data-act="from-home">Acompanhar</button>`
     :`<button class="btn outline" data-act="from-home">Acompanhar</button>`;
-  return ocard({title:'Internet 800 Mega',icon:end?'map-pin-house':'tool',kind:end?'Alteração de endereço':'Manutenção do serviço',status:t[0],green:t[2],sub:t[1]||`${S.date} · ${periodLine()}`,steps:stepsFor(st),btns});
+  return ocard({title:'Internet 800 Mega',icon:end?'map-pin-house':'tool',kind:end?'Alteração de endereço':'Manutenção',status:t[0],green:t[2],sub:t[1]||`${S.date} · ${periodLine()}`,steps:stepsFor(st),btns});
 }
 function homeCards(){
   const c2=ocard({title:'Internet 500 Mega',icon:'wifi',kind:'Instalação',status:'Estamos analisando sua solicitação',green:false,sub:'Avisaremos assim que terminar',steps:[['done','','file-text'],['pending','','check-circle'],['pending','','calendar'],['pending','','user'],['pending','','tool']],btns:`<button class="btn outline" data-act="order2">Acompanhar</button>`});
@@ -827,7 +827,7 @@ const SCREENS={
     if(st==='concluida') foot=`<div class="footer"><button class="btn primary" data-act="open-aval">Avaliar o atendimento</button><button class="btn text green" data-act="to-start">Ir para o início</button></div>`;
     else if(['normalizada','massivaFim','algar','semvisita'].includes(st)) foot=`<div class="footer"><button class="btn text green" data-act="to-start">Ir para o início</button></div>`;
     else if(end) foot=`<div class="footer"><button class="btn text red" data-act="open-cancel">Cancelar solicitação</button></div>`;
-    else if(['analise','agendar','massiva','agendado','d1','confirmada','pausada'].includes(st)) foot=`<div class="footer enc"><p>Seu serviço normalizou?</p><button class="elink" data-act="open-normal">Encerrar solicitação${ic('chevron-right')}</button></div>`;
+    else if(['analise','agendar','massiva','agendado','d1','confirmada','pausada'].includes(st)) foot=`<div class="footer"><button class="btn text green" data-act="open-normal">Serviço já normalizado</button></div>`;
     return `${statusbar()}${header(TITLES[S.type],st==='dia')}<div class="body"><div class="stagger">${product()}${top}</div>${stepperHTML(stepsFor(st))}<button class="faq" data-act="faq">${ic('help-circle')}Perguntas frequentes${ic('chevron-right')}</button></div>${foot}${gesture()}`;
   },
     acomp(){
@@ -1162,7 +1162,7 @@ $screen.addEventListener('click',e=>{
   else if(a==='share') shareSheet();
   else if(a==='onb-go') permission(()=>{ if(!S.keepStage) S.stage='analise'; stack=stack.filter(n=>n!=='onb'); go('track'); });
   else if(a==='from-home') go(S.type==='corr'&&S.stage==='analise'?'onb':'track');
-  else if(a==='sup-open') go('suporte');
+  else if(a==='sup-open'){ S.chip='all'; go('list'); }
   else if(a==='sup-prod') go('suporteLoad');
   else if(a==='sup-agendar'){ S.stage='analise'; S.scheduled=false; S.chain=true; S.keepStage=false; stack=['home']; go('onb'); }
   else if(a==='sup-fim'){ stack=['home']; render('home','back'); }
@@ -1218,7 +1218,7 @@ function start(){
   $screen.querySelectorAll('.layer').forEach(l=>l.remove());
   const scn=sel.value||DEFAULT_SCN.corr; fresh(scn);
   const id=scn.slice(2), end=S.type==='end';
-  const first=S.lock?'lock':id==='lista'?'list':id==='suporte'?'suporteLoad':id==='jornada'?'home':'track';
+  const first=S.lock?'lock':id==='lista'?'list':id==='suporte'?'list':id==='jornada'?'home':'track';
   stack=['lista','suporte'].includes(id)?['home',first]:[first]; render(first,'none');
 }
 sel.onchange=start;
